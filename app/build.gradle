@@ -1,0 +1,47 @@
+plugins {
+    id 'com.android.application' version '9.2.1'
+}
+
+def localSettings = new Properties()
+def localSettingsFile = rootProject.file('local.properties')
+if (localSettingsFile.isFile()) {
+    localSettingsFile.withInputStream { localSettings.load(it) }
+}
+
+android {
+    def debugKeystore = localSettings.getProperty('kima.debugKeystore')
+    if (debugKeystore) {
+        signingConfigs.debug.storeFile = file(debugKeystore)
+    }
+
+    namespace 'com.kima.independent'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'com.kima.independent'
+        minSdk 24
+        targetSdk 34
+        versionCode 8
+        versionName '1.8'
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'androidx.core:core:1.12.0'
+    implementation 'androidx.lifecycle:lifecycle-runtime:2.6.2'
+    implementation 'androidx.camera:camera-camera2:1.5.3'
+    implementation 'androidx.camera:camera-lifecycle:1.5.3'
+    implementation 'com.google.mlkit:face-detection:16.1.7'
+
+    // Keep transitive dependencies on the versions used by the verified build.
+    implementation 'androidx.lifecycle:lifecycle-livedata:2.6.2'
+    implementation 'androidx.activity:activity:1.8.1'
+    implementation 'androidx.customview:customview:1.1.0'
+    implementation 'org.jetbrains.kotlin:kotlin-stdlib:1.9.0'
+    implementation 'org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.9.0'
+}

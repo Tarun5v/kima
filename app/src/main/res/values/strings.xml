@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">KIMA</string>
+    <string name="distance_percent">%1$d%%</string>
+</resources>

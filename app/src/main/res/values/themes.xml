@@ -1,0 +1,11 @@
+<resources>
+    <color name="kima_startup_background">#111412</color>
+
+    <style name="Theme.KIMA.Base" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/kima_startup_background</item>
+        <item name="android:statusBarColor">@color/kima_startup_background</item>
+        <item name="android:navigationBarColor">@color/kima_startup_background</item>
+    </style>
+
+    <style name="Theme.KIMA" parent="Theme.KIMA.Base" />
+</resources>
